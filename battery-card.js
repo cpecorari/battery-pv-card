@@ -423,6 +423,7 @@ class B2500DCard extends LitElement {
         color: var(--primary-text-color);
         padding: 4px 4px;
         gap: 26px;
+        justify-content: space-evenly;
       }
 
       @keyframes surplusPulse {
@@ -493,8 +494,24 @@ class B2500DCard extends LitElement {
         margin-bottom: 4px;
       }
 
+      .battery-bar-center .gauge-percentage,
+      .battery-bar-center .gauge-value,
+      .battery-bar-center .gauge-unit {
+        color: #fff;
+        text-shadow:
+          0 0 2px rgba(0, 0, 0, 0.95),
+          0 0 4px rgba(0, 0, 0, 0.8),
+          0 1px 2px rgba(0, 0, 0, 0.9);
+      }
+
       .battery-bar-center .gauge-value {
         font-size: 16px;
+        font-weight: 700;
+      }
+
+      .battery-bar-center .gauge-unit {
+        font-size: 11px;
+        font-weight: 600;
       }
 
       .battery-section .gauge-label {
@@ -669,7 +686,8 @@ class B2500DCard extends LitElement {
         flex-direction: column;
         margin-left: 0;
         gap: 2px;
-        flex: 1;
+        flex: 0 1 auto;
+        min-width: 0;
       }
 
       .compact .card-name {
