@@ -423,7 +423,7 @@ class BatteryPvCard extends LitElement {
         color: var(--primary-text-color);
         padding: 4px 4px;
         gap: 26px;
-        justify-content: space-evenly;
+        justify-content: center;
       }
 
       @keyframes surplusPulse {
