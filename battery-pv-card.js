@@ -422,8 +422,8 @@ class BatteryPvCard extends LitElement {
         border-color: var(--ha-card-border-color, var(--divider-color, #e0e0e0));
         color: var(--primary-text-color);
         padding: 4px 4px;
-        gap: 26px;
-        justify-content: center;
+        gap: 16px;
+        justify-content: space-evenly;
       }
 
       @keyframes surplusPulse {
@@ -446,10 +446,9 @@ class BatteryPvCard extends LitElement {
       }
 
       /* Gauges Section on Left */
+      /* display: contents so battery, house gauge and info column are spaced evenly as siblings */
       .gauges-section {
-        display: flex;
-        gap: 8px;
-        align-items: center;
+        display: contents;
       }
 
       .battery-section,
@@ -461,10 +460,15 @@ class BatteryPvCard extends LitElement {
         min-width: 70px;
       }
 
+      .battery-section {
+        min-width: 0;
+      }
+
       /* New Battery Bar Styles */
+      /* Wrapper is cropped to the drawn battery (no invisible side padding) so spacing looks even */
       .battery-bar-wrapper {
         position: relative;
-        width: 90px;
+        width: 48px;
         height: 112px;
         display: flex;
         align-items: center;
@@ -1240,7 +1244,7 @@ class BatteryPvCard extends LitElement {
           <!-- Battery Gauge - Vertical Bar -->
           <div class="battery-section">
             <div class="battery-bar-wrapper">
-              <svg class="battery-bar-svg" viewBox="0 0 90 112" preserveAspectRatio="xMidYMid meet">
+              <svg class="battery-bar-svg" viewBox="21 0 48 112" preserveAspectRatio="xMidYMid meet">
                 <defs>
                   <!-- Gradient for battery level (red at bottom → yellow → green at top) -->
                   <linearGradient
