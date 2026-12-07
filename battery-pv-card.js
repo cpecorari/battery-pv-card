@@ -564,8 +564,8 @@ class BatteryPvCard extends LitElement {
       }
 
       .house-section .gauge-wrapper {
-        width: 90px;
-        height: 90px;
+        width: 116px;
+        height: 116px;
       }
 
       .house-section .gauge-label {
@@ -581,9 +581,9 @@ class BatteryPvCard extends LitElement {
 
       .house-section .solar-power-label {
         color: #fbbf24;
-        font-size: 11px;
+        font-size: 13px;
         font-weight: 600;
-        margin-bottom: 4px;
+        margin-bottom: 5px;
       }
 
       .house-section .gauge-value-wrapper {
@@ -593,11 +593,11 @@ class BatteryPvCard extends LitElement {
       }
 
       .house-section .gauge-value {
-        font-size: 20px;
+        font-size: 25px;
       }
 
       .house-section .gauge-unit {
-        font-size: 9px;
+        font-size: 11px;
         margin-top: 0;
       }
 
