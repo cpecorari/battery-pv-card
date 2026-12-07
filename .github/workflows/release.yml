@@ -26,12 +26,9 @@ jobs:
       - name: List dist contents
         run: ls -la dist
 
-      - name: Prepare release asset
-        run: cp dist/b2500d-card.js b2500d-card.js
-
       - name: Upload build to release
         uses: softprops/action-gh-release@v1
         with:
-          files: b2500d-card.js
+          files: dist/battery-pv-card.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

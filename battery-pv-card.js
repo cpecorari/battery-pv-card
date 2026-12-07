@@ -23,7 +23,7 @@ function localize(key, langInput) {
   return result || '';
 }
 
-class B2500DCard extends LitElement {
+class BatteryPvCard extends LitElement {
   static get styles() {
     return css`
       :host {
@@ -2022,13 +2022,13 @@ class B2500DCard extends LitElement {
   }
 }
 
-customElements.define('battery-pv-card', B2500DCard);
+customElements.define('battery-pv-card', BatteryPvCard);
 
 // -------------------------------------
 // Config Editor
 // -------------------------------------
 
-class B2500DCardEditor extends LitElement {
+class BatteryPvCardEditor extends LitElement {
   static get properties() {
     return {
       _config: { type: Object },
@@ -2168,7 +2168,7 @@ class B2500DCardEditor extends LitElement {
   }
 }
 
-customElements.define('battery-pv-card-editor', B2500DCardEditor);
+customElements.define('battery-pv-card-editor', BatteryPvCardEditor);
 
 window.customCards = window.customCards || [];
 window.customCards.push({

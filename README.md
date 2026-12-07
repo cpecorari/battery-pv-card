@@ -1,4 +1,4 @@
-[![hacs][hacs-default]][hacs-default-link] [![hacs][hacs-validate]][hacs-validate-link]
+[![hacs][hacs-custom]][hacs-custom-link] [![hacs][hacs-validate]][hacs-validate-link]
 
 # Solar-Card | The Solar Storage Card
 
@@ -14,34 +14,6 @@ Showing battery level and charging or discharging as border, and circle containi
 <u>Large Card:</u>
 
 ![Example card](./examples/Screenshot.png)
-
----
-
-## 🖥️ Manual Install / Update (without HACS)
-
-1. Build or download `battery-card.js` and place it at:
-
-   ```
-   /config/www/community/battery-card/battery-card.js
-   ```
-
-   You can use the **File Editor** add-on to create the file and paste the built source into it, then save.
-
-2. Go to **Settings → Dashboards**, open the **⋮ menu** (top right), and click **Resources**.
-
-3. **First time:** click **+ Add Resource**, set the URL to:
-
-   ```
-   /local/community/battery-card/battery-card.js
-   ```
-
-   and select **JavaScript Module**, then save.
-
-4. **After each update:** edit the existing resource and append a version suffix to bust the browser cache, e.g.:
-   ```
-   /local/community/battery-card/battery-card.js?v2.13
-   ```
-   Then click **Update** and refresh the page.
 
 ---
 
@@ -104,7 +76,7 @@ This card cannot be customized.
 
 ### Optional Dependencies
 
-Optionally, the b2500d-card works best with a device provided by this add-on:
+Optionally, the battery-pv-card works best with a device provided by this add-on:
 
 - [hm2mqtt by @tomquist](https://github.com/tomquist/hm2mqtt)
 
@@ -113,31 +85,17 @@ For this, use the `device` parameter.
 
 If entities have been renamed, this method won’t work. You can still pass individual entities manually (see _Parameters_ section).
 
-### HACS
+### HACS (custom repository)
 
-#### Community Store
-
-The card is available in HACS (Home Assistant Community Store).
-
-[![Add HACS Repository](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Neisi&repository=B2500D-Card)
-
-#### Custom Repositories
+[![Add HACS Repository](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=cpecorari&repository=battery-pv-card&category=plugin)
 
 1. Open HACS
-2. Frontend → top right menu → Custom Repositories → `Neisi/b2500d-card`
+2. Top right menu → Custom repositories → `cpecorari/battery-pv-card`
 3. Select type: Dashboard
-4. Install
+4. Search for **Battery PV Card** and click **Download**
 
-### Manual Installation (without HACS)
-
-1. Copy `b2500d-card.js` to `/config/www/`
-2. Add it in Lovelace:
-
-```yaml
-resources:
-  - url: /local/b2500d-card.js
-    type: module
-```
+HACS registers the dashboard resource (`/hacsfiles/battery-pv-card/battery-pv-card.js`) automatically.
+Each new GitHub release then shows up as an update in HACS.
 
 ### 🛠️ Parameters
 
@@ -223,7 +181,7 @@ The card can be configured either with the code editor or (since v1.4.0) with th
 Add the complete card to your dashboard:
 
 ```yaml
-type: custom:b2500d-card
+type: custom:battery-pv-card
 device: speicher_2_rechts
 name: Storage 2 right
 ```
@@ -231,7 +189,7 @@ name: Storage 2 right
 Hide settings:
 
 ```yaml
-type: custom:b2500d-card
+type: custom:battery-pv-card
 device: speicher_2_rechts
 name: Storage 2 right
 settings: false
@@ -240,7 +198,7 @@ settings: false
 Show only solar power:
 
 ```yaml
-type: custom:b2500d-card
+type: custom:battery-pv-card
 device: speicher_2_rechts
 name: Storage 2 right
 settings: false
@@ -252,7 +210,7 @@ battery: false
 Show only status card:
 
 ```yaml
-type: custom:b2500d-card
+type: custom:battery-pv-card
 device: speicher_2_rechts
 name: Storage 2 right
 settings: false
@@ -265,7 +223,7 @@ solar: false
 Show compact card:
 
 ```yaml
-type: custom:b2500d-card
+type: custom:battery-pv-card
 device: speicher_1_links
 name: Storage 1 left
 compact: true
@@ -276,7 +234,7 @@ compact: true
 Example using entities `instead of device`:
 
 ```yaml
-type: custom:b2500d-card
+type: custom:battery-pv-card
 name: My Storage
 entities:
   solar_power: sensor.my_storage_total_input_power
@@ -287,7 +245,7 @@ entities:
 with custom settings:
 
 ```yaml
-type: custom:b2500d-card
+type: custom:battery-pv-card
 settings: true
 name: My Storage
 entities:
@@ -312,7 +270,7 @@ The configuration can also be done using the built-in form editor (visual editor
 
 <!--BADGES-->
 
-[hacs-default]: https://img.shields.io/badge/HACS-Default-blue?style=flat&logo=homeassistantcommunitystore&logoSize=auto
-[hacs-default-link]: https://my.home-assistant.io/redirect/hacs_repository/?owner=Neisi&repository=b2500d-card&category=plugin
-[hacs-validate]: https://github.com/ngocjohn/lunar-phase-card/actions/workflows/validate.yaml/badge.svg
-[hacs-validate-link]: https://github.com/Neisi/b2500d-card/actions/workflows/validate.yaml
+[hacs-custom]: https://img.shields.io/badge/HACS-Custom-orange?style=flat&logo=homeassistantcommunitystore&logoSize=auto
+[hacs-custom-link]: https://my.home-assistant.io/redirect/hacs_repository/?owner=cpecorari&repository=battery-pv-card&category=plugin
+[hacs-validate]: https://github.com/cpecorari/battery-pv-card/actions/workflows/validate.yaml/badge.svg
+[hacs-validate-link]: https://github.com/cpecorari/battery-pv-card/actions/workflows/validate.yaml

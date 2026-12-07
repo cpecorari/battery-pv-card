@@ -1,5 +1,5 @@
 {
-  "name": "Solar Storage Card 2",
-  "content_in_root": true,
-  "filename": "battery-card.js"
+  "name": "Battery PV Card",
+  "filename": "battery-pv-card.js",
+  "render_readme": true
 }
